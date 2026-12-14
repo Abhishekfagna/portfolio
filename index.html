@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Abhishek Fagna · Full stack developer</title>
+  <meta name="description" content="Walk through my journey: from a first Pokémon card in Faridabad to building AI products, full stack.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abhishek Fagna · Full stack developer">
+  <meta property="og:description" content="Don't read my résumé. Walk through it. A 3D story of how I got here.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#9ed3f5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="c" aria-label="A 3D world showing a career as a walk"></canvas>
+
+  <header class="top">
+    <div class="brand"><span class="brand-dot"></span>Abhishek Fagna</div>
+    <ol class="track" id="track" aria-label="Stops on this journey"></ol>
+    <div class="top-right">
+    <button class="pill icon" id="soundBtn" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z" fill="currentColor"/><path class="waves" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="cross" d="M16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="pill icon" id="summaryBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Quick summary</span>
+    </button>
+    </div>
+  </header>
+
+  <div class="bubble" id="bubble" role="status"><span id="bubbleText"></span></div>
+  <div class="chapter" id="chapter"><small id="chapterNo"></small><strong id="chapterTitle"></strong></div>
+
+  <footer class="bottom">
+    <button class="pill play" id="playBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path id="playIcon" d="M7 4.500v15l13-7.500z" fill="currentColor"/></svg>
+      <span id="playText">Walk for me</span>
+    </button>
+  </footer>
+
+  <section class="card" id="card" aria-live="polite">
+    <p class="card-eyebrow" id="cardEyebrow"></p>
+    <h1 id="cardTitle"></h1>
+    <p class="card-sub" id="cardSub"></p>
+    <div class="card-stats" id="cardStats"></div>
+    <nav class="card-links" id="cardLinks" aria-label="Find me" hidden></nav>
+    <div class="card-actions">
+      <button class="btn" id="insideBtn" type="button">Step inside</button>
+      <button class="btn ghost" id="replayBtn" type="button">Walk it again</button>
+    </div>
+    <p class="card-credit" id="cardCredit" hidden>Voice by <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a></p>
+  </section>
+
+  <section class="room" id="room" aria-live="polite">
+    <p class="room-no" id="roomNo"></p>
+    <h2 id="roomTitle"></h2>
+    <p class="room-text" id="roomText"></p>
+    <div class="room-chips" id="roomChips"></div>
+  </section>
+
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+
+  <div class="intro" id="intro">
+    <h1>Abhishek Fagna</h1>
+    <p class="intro-what">Full stack developer</p>
+    <button class="start" id="startBtn" type="button">▶  Start my journey</button>
+    <p class="intro-note">5 minutes · sound on</p>
+  </div>
+
+  <section class="sheet" id="sheet" aria-label="Quick summary">
+    <div class="sheet-in">
+      <button class="sheet-x" id="sheetClose" type="button" aria-label="Close summary">✕</button>
+      <div id="sheetBody"></div>
+      <button class="btn nogl-hide" id="sheetWalk" type="button">Back to the walk  ➜</button>
+      <p class="nogl-note">Your browser could not start the 3D walk, so here is the short version.</p>
+    </div>
+  </section>
+
+  <noscript><div class="noscript"><h1>Abhishek Fagna</h1><p>Full stack developer. This page needs JavaScript for the 3D walk. <a href="Abhishek-Fagna-Resume.pdf">Download my résumé</a> or <a href="https://www.linkedin.com/in/abhishek-fagna/">find me on LinkedIn</a>.</p></div></noscript>
+
+  <div class="splash" id="splash">
+    <div class="splash-bounce"><i></i><i></i><i></i></div>
+    <p>Abhishek Fagna</p>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
